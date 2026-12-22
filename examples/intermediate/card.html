@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<title>Lamp card motion</title>
+<link rel="stylesheet" href="out/tokens/tokens.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f131b; color: #e6edf3; font-family: system-ui, sans-serif; }
+  .card { width: 320px; padding: 24px; border-radius: 16px; background: #1b2230; animation: rise var(--duration-enter) var(--ease-enter) both; }
+  .lamp { width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%; background: #ffb74d; animation: drop var(--duration-drop) var(--ease-drop) 120ms both; }
+  .price { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #4fc3f7; color: #0f131b; animation: pop var(--duration-pop) var(--ease-pop) 420ms both; }
+  @keyframes rise { from { opacity: 0; translate: 0 48px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes drop { from { translate: 0 -140px; } to { translate: 0 0; } }
+  @keyframes pop { from { scale: 0.4; } to { scale: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .lamp, .price { animation: fade 200ms linear both; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  }
+</style>
+<div class="card">
+  <div class="lamp"></div>
+  <h1>Halden desk lamp</h1>
+  <p>Warm light, one dial.</p>
+  <span class="price">New</span>
+</div>
+</html>

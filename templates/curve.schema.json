@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Curve description read by scripts/convert.py",
+  "oneOf": [
+    {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+    {"$ref": "#/$defs/spring"},
+    {"$ref": "#/$defs/perceptual"},
+    {"$ref": "#/$defs/design"},
+    {"$ref": "#/$defs/anticipate"},
+    {"$ref": "#/$defs/segments"},
+    {"$ref": "#/$defs/bezierTransition"},
+    {"$ref": "#/$defs/remotion"},
+    {"$ref": "#/$defs/blender"}
+  ],
+  "$defs": {
+    "spring": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"const": "spring"},
+        "stiffness": {"type": "number", "exclusiveMinimum": 0},
+        "damping": {"type": "number", "minimum": 0},
+        "mass": {"type": "number", "exclusiveMinimum": 0},
+        "velocity": {"type": "number", "description": "property units per second, as in Motion; divided by the distance in --values"},
+        "bounce": {"type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1},
+        "duration": {"type": "number", "exclusiveMinimum": 0},
+        "visualDuration": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "perceptual": {
+      "type": "object",
+      "required": ["type", "duration"],
+      "properties": {
+        "type": {"const": "perceptual"},
+        "duration": {"type": "number", "exclusiveMinimum": 0},
+        "bounce": {"type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "design": {
+      "type": "object",
+      "required": ["type", "settle"],
+      "properties": {
+        "type": {"const": "design"},
+        "settle": {"type": "number", "exclusiveMinimum": 0},
+        "overshoot": {"type": "number", "minimum": 0, "exclusiveMaximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "anticipate": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"const": "anticipate"},
+        "anticipation": {"type": "number", "minimum": 0},
+        "overshoot": {"type": "number", "minimum": 0},
+        "wind_up": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "arrive": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+        "duration": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "segments": {
+      "type": "object",
+      "required": ["segments"],
+      "properties": {
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "array", "items": {"type": "number"}, "minItems": 8, "maxItems": 8}
+        },
+        "duration": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "bezierTransition": {
+      "type": "object",
+      "required": ["ease"],
+      "properties": {
+        "ease": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "duration": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "remotion": {
+      "type": "object",
+      "anyOf": [{"required": ["config"]}, {"required": ["damping"]}, {"required": ["stiffness"]}],
+      "not": {"required": ["type"]}
+    },
+    "blender": {
+      "type": "object",
+      "required": ["keyframes"],
+      "properties": {
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "values": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "keyframes": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "description": "A BEZIER span (the default) needs handle_right on its first key and handle_left on its last.",
+            "required": ["frame", "value"],
+            "properties": {
+              "frame": {"type": "number"},
+              "value": {"type": "number"},
+              "interpolation": {"enum": ["BEZIER", "LINEAR"]},
+              "handle_left": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "handle_right": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+            }
+          }
+        }
+      }
+    }
+  }
+}
